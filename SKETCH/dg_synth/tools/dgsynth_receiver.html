@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DG-SYNTH · ricevitore preset</title>
+<style>
+  :root { --bg:#f6f5f1; --fg:#1b1b1a; --mut:#6a6a64; --card:#ffffff; --line:#d9d7cf; --acc:#b86a00; --ok:#1f7a3a; --bad:#b3261e; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16161a; --fg:#ecebe6; --mut:#9a9a92; --card:#202026; --line:#34343c; --acc:#f0a030; --ok:#5fc27a; --bad:#ff7b72; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: .02em; }
+  h1 span { color: var(--acc); }
+  p.sub { margin: 0 0 22px; color: var(--mut); }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 14px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--mut); font-weight: 600; }
+  ol { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
+  .row { display:flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; }
+  select, button { font: inherit; padding: 8px 12px; border-radius: 8px; border:1px solid var(--line); background: var(--card); color: var(--fg); }
+  button { cursor: pointer; font-weight: 600; } button.primary { background: var(--acc); border-color: var(--acc); color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  label { color: var(--mut); font-size: 13px; }
+  #log { font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--mut); white-space: pre-wrap; max-height: 150px; overflow: auto; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; } th, td { text-align:left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .ok { color: var(--ok); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; } .mut { color: var(--mut); }
+  textarea { width: 100%; height: 220px; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; background: var(--bg); color: var(--fg); border:1px solid var(--line); border-radius: 8px; padding: 10px; resize: vertical; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DG-SYNTH <span>·</span> ricevitore preset</h1>
+  <p class="sub">Riceve i preset 1–5 dal sintetizzatore via USB-MIDI e ne fa un testo da copiare. Non serve installare niente.</p>
+
+  <div class="card" id="framed" style="display:none; border-color: var(--bad)">
+    <h2 style="color: var(--bad)">Questa pagina e' aperta dentro un'altra pagina</h2>
+    <p style="margin:0">In questo modo il browser blocca l'accesso al MIDI (succede con le anteprime delle chat). <b>Scarica il file</b> e aprilo direttamente: salvalo sul computer, poi trascinalo in una finestra di <b>Chrome</b> o <b>Edge</b> oppure fai doppio clic sul file. L'indirizzo in alto deve cominciare con <code>file:///</code>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Come si fa</h2>
+    <ol>
+      <li>Collega al computer la porta USB-C <b>High-speed</b> del sintetizzatore (quella che compare come periferica MIDI «DG-SYNTH.XX», con XX = ID della scheda, 00-99: si cambia dal menu SETTINGS -> DEVICE ID) e accendilo.</li>
+      <li>Salva questo file sul computer e aprilo <b>direttamente</b> con <b>Chrome</b> o <b>Edge</b>, non dall'anteprima di una chat o di un sito (Firefox e Safari non supportano il MIDI con SysEx).</li>
+      <li>Premi <b>Collega MIDI</b> e consenti l'accesso quando il browser lo chiede.</li>
+      <li>Premi <b>Chiedi i preset 1–5</b>: in un paio di secondi compaiono qui sotto.</li>
+      <li>Premi <b>Copia il testo</b> e incollalo nella chat (oppure <b>Scarica</b> il file).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Collegamento</h2>
+    <div class="row"><button class="primary" id="btnConnect">Collega MIDI</button><span id="status" class="mut">non collegato</span></div>
+    <div class="row"><label for="selIn">Ingresso</label><select id="selIn"></select><label for="selOut">Uscita</label><select id="selOut"></select></div>
+    <div class="row"><button class="primary" id="btnAsk" disabled>Chiedi i preset 1–5</button></div>
+    <div id="log"></div>
+  </div>
+
+  <div class="card">
+    <h2>Rete della scheda (WiFi)</h2>
+    <p style="margin:0 0 6px" id="netMsg" class="mut">Premi «Collega MIDI»: la scheda dira' qui il suo indirizzo di rete.</p>
+    <div class="row"><button id="btnNet" disabled>Aggiorna</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Configurare la rete WiFi della scheda</h2>
+    <p style="margin:0 0 8px" class="mut">Il nome e la password della rete restano nella memoria della scheda (non nel firmware). Se non funzionano entro 90 secondi la scheda torna da sola alla rete di prima.</p>
+    <div class="row"><label for="wssid">Nome della rete</label><input id="wssid" maxlength="32" autocomplete="off" style="min-width:220px"><label for="wpass">Password</label><input id="wpass" type="password" maxlength="63" autocomplete="off" style="min-width:220px"></div>
+    <div class="row"><button id="btnWifi" disabled class="primary">Invia alla scheda</button><button id="btnWifiReset" disabled>RESET WIFI</button><span id="wifiMsg" class="mut"></span></div>
+    <p style="margin:6px 0 0;font-size:12px" class="mut">RESET WIFI cancella la rete salvata. Per collegare di nuovo la scheda tocca il testo di rete accanto al titolo DG-SYNTH sul suo display: si apre l'elenco delle reti e la tastiera.</p>
+  </div>
+
+  <div class="card">
+    <h2>Aggiornare il firmware senza toccare la scheda</h2>
+    <p style="margin:0 0 8px">Se la scheda ha un firmware con questa funzione, il tasto la riavvia in <b>modalita' programmazione</b> (come tenere premuto il titolo DG-SYNTH per 3 secondi): subito dopo, dall'IDE Arduino, si puo' caricare lo sketch normalmente. La scheda smette di suonare e lo schermo mostra FLASH MODE.</p>
+    <div class="row"><button id="btnFlash" disabled>Riavvia in modalita' programmazione</button><span id="flashMsg" class="mut"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>Preset ricevuti</h2>
+    <table><thead><tr><th>Slot</th><th>Nome</th><th>Valori</th><th>Controllo</th></tr></thead><tbody id="tbl"></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>Testo da copiare</h2>
+    <textarea id="out" readonly placeholder="Qui compare il testo quando arrivano i preset."></textarea>
+    <div class="row"><button id="btnCopy" disabled>Copia il testo</button><button id="btnSave" disabled>Scarica .txt</button><span id="copied" class="ok"></span></div>
+  </div>
+</main>
+
+<script>
+// BEGIN-DECODER
+// Decodifica un messaggio SysEx di preset DG-SYNTH (array di byte da F0 a F7). Restituisce un oggetto con slot, nome, valori e se il controllo e' valido.
+function decodeDgsSysex(d) {
+  if (!d || d.length < 7 || d[0] !== 0xF0 || d[d.length - 1] !== 0xF7) return { error: "messaggio SysEx incompleto" };
+  if (d[1] !== 0x7D || d[2] !== 0x44 || d[3] !== 0x47 || d[4] !== 0x53) return { error: "non e' un messaggio DG-SYNTH" };
+  const type = d[5], slot = d[6];
+  if (type === 3) return { ack: true, ok: true, slot: 0 };
+  if (type === 4) { let t = ""; for (let i = 0; i < d[6] && 7 + i < d.length - 1; i++) t += String.fromCharCode(d[7 + i]); return { info: true, text: t, ok: true, slot: 0 }; }
+  if (type === 2) return { slot: slot, empty: true, ok: true };
+  if (type !== 1) return { error: "tipo di messaggio sconosciuto (" + type + ")" };
+  const nl = d[7];
+  let name = "";
+  for (let i = 0; i < nl; i++) name += String.fromCharCode(d[8 + i]);
+  let p = 8 + nl;
+  const count = d[p++];
+  if (d.length !== p + count * 5 + 3) return { error: "lunghezza inattesa: attesi " + (p + count * 5 + 3) + " byte, arrivati " + d.length, slot: slot };
+  const buf = new DataView(new ArrayBuffer(4));
+  const vals = [];
+  for (let i = 0; i < count; i++) {
+    const bits = (d[p] | (d[p + 1] << 7) | (d[p + 2] << 14) | (d[p + 3] << 21) | ((d[p + 4] & 0x0F) << 28)) >>> 0;
+    buf.setUint32(0, bits, false);
+    vals.push(buf.getFloat32(0, false));
+    p += 5;
+  }
+  let sum = 0;
+  for (let i = 5; i < p; i++) sum += d[i];
+  sum &= 0x3FFF;
+  const ok = sum === ((d[p] << 7) | d[p + 1]);
+  return { slot: slot, name: name, count: count, vals: vals, ok: ok };
+}
+// Un valore float32 con 9 cifre significative: si rilegge identico
+function formatValue(v) {
+  if (v === 0) return "0";
+  let s = Number(v).toPrecision(9);
+  if (s.indexOf("e") >= 0) { const m = s.split("e"); s = m[0].replace(/\.?0+$/, "") + "e" + m[1]; }
+  else if (s.indexOf(".") >= 0) s = s.replace(/\.?0+$/, "");
+  return s;
+}
+// Messaggio SysEx con la rete WiFi da impostare (F0 7D 'D' 'G' 'S' 10 ...): nome e password in UTF-8, ogni byte come due mezzi byte (0..15)
+function encodeWifiSysex(ssid, pass) {
+  const enc = new TextEncoder(), a = Array.from(enc.encode(ssid)), b = Array.from(enc.encode(pass));
+  if (a.length === 0 || a.length > 32 || b.length > 63) return null;
+  const out = [0xF0, 0x7D, 0x44, 0x47, 0x53, 0x10];
+  [a, b].forEach(f => { out.push(f.length); f.forEach(c => { out.push(c >> 4, c & 15); }); });
+  let sum = 0; for (let i = 5; i < out.length; i++) sum += out[i]; sum &= 0x3FFF;
+  out.push(sum >> 7, sum & 0x7F, 0xF7);
+  return out;
+}
+// END-DECODER
+
+const $ = id => document.getElementById(id);
+let access = null, input = null, output = null, acc = null;
+const got = {};
+let framed = false, acked = false, netTimer = null;
+try { framed = window.self !== window.top; } catch (e) { framed = true; }       // dentro un iframe il browser vieta il MIDI
+if (framed) $("framed").style.display = "block";
+function log(t) { const l = $("log"); l.textContent += t + "\n"; l.scrollTop = l.scrollHeight; }
+
+function fillPorts() {
+  const keep = { i: $("selIn").value, o: $("selOut").value };
+  for (const [sel, ports, k] of [[$("selIn"), access.inputs, "i"], [$("selOut"), access.outputs, "o"]]) {
+    sel.innerHTML = "";
+    let pick = null;
+    ports.forEach(p => { const o = document.createElement("option"); o.value = p.id; o.textContent = p.name; sel.appendChild(o); if (!pick && /DG-SYNTH/i.test(p.name)) pick = p.id; });
+    if (keep[k] && [...sel.options].some(o => o.value === keep[k])) pick = keep[k];
+    if (pick) sel.value = pick;
+  }
+  bindPorts();
+}
+function bindPorts() {
+  if (input) input.onmidimessage = null;
+  input = access.inputs.get($("selIn").value) || null;
+  output = access.outputs.get($("selOut").value) || null;
+  if (input) input.onmidimessage = onMsg;
+  const ok = input && output && /DG-SYNTH/i.test(input.name + output.name);
+  $("btnAsk").disabled = !output;
+  $("btnFlash").disabled = !output;
+  $("btnNet").disabled = !output;
+  $("btnWifi").disabled = !output;
+  $("btnWifiReset").disabled = !output;
+  if (output && !netTimer) { askNet(); netTimer = setInterval(askNet, 5000); }
+  $("status").textContent = ok ? "collegato: " + input.name : (input ? "collegato, ma non vedo «DG-SYNTH»: scegli la porta giusta" : "nessuna porta MIDI trovata");
+  $("status").className = ok ? "ok" : "bad";
+}
+async function connect() {
+  if (!navigator.requestMIDIAccess) { log("Questo browser non supporta Web MIDI: usa Chrome o Edge."); return; }
+  try { access = await navigator.requestMIDIAccess({ sysex: true }); }
+  catch (e) {
+    if (framed || /permissions policy/i.test(e.message)) log("Il browser blocca il MIDI perche' questa pagina e' dentro un'altra pagina (per esempio l'anteprima di una chat). Scarica il file, salvalo sul computer e aprilo direttamente in Chrome o Edge (indirizzo che comincia con file:///).");
+    else log("Accesso MIDI negato (" + e.message + "). Riprova e consenti il «controllo completo» dei dispositivi MIDI.");
+    return;
+  }
+  access.onstatechange = fillPorts;
+  fillPorts();
+  log(access.inputs.size + " ingressi e " + access.outputs.size + " uscite MIDI trovati.");
+}
+function onMsg(ev) {
+  const d = Array.from(ev.data);
+  if (d[0] === 0xF0) acc = d; else if (acc) acc = acc.concat(d); else return;     // il browser puo' consegnare un SysEx a pezzi
+  if (acc[acc.length - 1] !== 0xF7) return;
+  const m = acc; acc = null;
+  const r = decodeDgsSysex(m);
+  if (r.error) { log("Messaggio scartato: " + r.error); return; }
+  if (r.info) { showNet(r.text); return; }
+  if (r.ack) { acked = true; log("La scheda ha ricevuto la richiesta e sta inviando i preset..."); return; }
+  got[r.slot] = r;
+  log("Ricevuto lo slot " + r.slot + (r.empty ? " (vuoto)" : " «" + r.name + "» " + (r.ok ? "controllo OK" : "CONTROLLO FALLITO")));
+  render();
+}
+function render() {
+  const tb = $("tbl"); tb.innerHTML = "";
+  const lines = [];
+  Object.keys(got).map(Number).sort((a, b) => a - b).forEach(s => {
+    const r = got[s], tr = document.createElement("tr");
+    const cell = (t, c) => { const td = document.createElement("td"); td.textContent = t; if (c) td.className = c; tr.appendChild(td); };
+    cell(String(s)); cell(r.empty ? "(vuoto)" : r.name, r.empty ? "mut" : ""); cell(r.empty ? "" : r.count + " valori"); cell(r.ok ? "OK" : "ERRORE", r.ok ? "ok" : "bad");
+    tb.appendChild(tr);
+    if (r.empty) lines.push("PRESET " + s + " EMPTY");
+    else { lines.push("PRESET " + s + " NAME " + r.name); lines.push("V " + r.vals.map(formatValue).join(" ")); }
+  });
+  const all = Object.keys(got).length;
+  const text = all ? "=== DGSYNTH PRESET EXPORT BEGIN ===\nPARAMS " + (got[Object.keys(got)[0]].count || 0) + "\n" + lines.join("\n") + "\n=== DGSYNTH PRESET EXPORT END ===\n" : "";
+  $("out").value = text;
+  $("btnCopy").disabled = $("btnSave").disabled = !all;
+}
+function ask() {
+  if (!output) return;
+  for (const k in got) delete got[k];
+  render();
+  acked = false;
+  output.send([0xB0, 119, 127]);                      // CC 119 = «manda i preset 1-5»
+  log("Richiesta inviata: attendo i preset...");
+  setTimeout(() => { if (!acked && Object.keys(got).length === 0) log("La scheda non conferma la richiesta: il firmware con l'esportazione non e' stato caricato, oppure l'uscita scelta non e' quella della scheda."); }, 2500);
+  setTimeout(() => { const n = Object.keys(got).length; if (n < 5) log(n === 0 ? "Nessun preset ricevuto. Controlla di aver scelto l'ingresso e l'uscita «DG-SYNTH» e che il firmware sia quello con l'esportazione (ricaricalo se serve)." : "Ne sono arrivati " + n + " su 5: riprova."); }, 5000);
+}
+async function copyText() {
+  const t = $("out").value;
+  try { await navigator.clipboard.writeText(t); } catch (e) { $("out").select(); document.execCommand("copy"); }
+  $("copied").textContent = "Copiato"; setTimeout(() => $("copied").textContent = "", 2000);
+}
+function saveText() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([$("out").value], { type: "text/plain" }));
+  a.download = "dgsynth_preset_1-5.txt"; a.click(); URL.revokeObjectURL(a.href);
+}
+function askNet() { if (output) output.send([0xB0, 117, 127]); }                  // CC 117 = «dimmi l'indirizzo di rete»
+function sendWifi() {
+  if (!output) return;
+  const m = encodeWifiSysex($("wssid").value, $("wpass").value);
+  if (!m) { $("wifiMsg").textContent = "Il nome deve avere da 1 a 32 caratteri e la password al massimo 63."; $("wifiMsg").className = "bad"; return; }
+  output.send(m);
+  $("wifiMsg").textContent = "Inviata: attendo la conferma della scheda..."; $("wifiMsg").className = "mut";
+  [5000, 15000, 40000, 80000].forEach(t => setTimeout(askNet, t));
+}
+function resetWifi() {
+  if (!output) return;
+  if (!confirm("RESET WIFI\n\nCancello la rete WiFi salvata. Per collegare di nuovo la scheda dovrai usare il suo display. Continuare?")) return;
+  output.send([0xF0, 0x7D, 0x44, 0x47, 0x53, 0x11, 0xF7]);
+  $("wifiMsg").textContent = "Inviato: attendo la conferma della scheda..."; $("wifiMsg").className = "mut";
+  [3000, 10000].forEach(t => setTimeout(askNet, t));
+}
+function showNet(text) {
+  if (text === "wifi=reset") { $("wifiMsg").textContent = "Rete cancellata. Per collegare di nuovo la scheda tocca il testo di rete accanto al titolo sul display."; $("wifiMsg").className = "ok"; return; }
+  if (text.indexOf("wifi=") === 0) {
+    const ok = text === "wifi=saved";
+    $("wifiMsg").textContent = ok ? "Ricevuta. La scheda prova a collegarsi (fino a 45 secondi): l'indirizzo comparira' qui sopra in «Rete della scheda»." : "La scheda ha rifiutato il messaggio (nome o password non validi, oppure una richiesta precedente e' ancora in corso).";
+    $("wifiMsg").className = ok ? "ok" : "bad";
+    return;
+  }
+  const el = $("netMsg"); const kv = {};
+  text.split(" ").forEach(p => { const i = p.indexOf("="); if (i > 0) kv[p.slice(0, i)] = p.slice(i + 1); });
+  el.innerHTML = ""; el.className = "";
+  if (kv.ip) {
+    const a = (h, t) => { const e = document.createElement("a"); e.href = h; e.textContent = t; e.target = "_blank"; e.style.color = "var(--acc)"; return e; };
+    el.appendChild(document.createTextNode("Collegata alla rete. " + "Apri la pagina della scheda: "));
+    el.appendChild(a("http://" + kv.ip + "/", "http://" + kv.ip + "/"));
+    if (kv.host) { el.appendChild(document.createTextNode("  oppure  ")); el.appendChild(a("http://" + kv.host + "/", "http://" + kv.host + "/")); }
+    if (kv.rssi) el.appendChild(document.createTextNode("   (segnale " + kv.rssi + " dBm)"));
+    el.className = "ok";
+  } else {
+    const st = text.indexOf("state=") === 0 ? text.slice(6) : (kv.state || text);          // lo stato puo' contenere spazi ("WIFI SETUP")
+    const words = { "WIFI...": "sta cercando la rete (se resta cosi' piu' di un minuto, tocca il testo di rete sul display e controlla la rete e la password)", "WIFI --": "la rete e' caduta: sta riprovando", "WIFI SETUP": "nessuna rete salvata: tocca il testo di rete accanto al titolo DG-SYNTH sul display, scegli la rete e scrivi la password", "WIFI SKIP": "WiFi saltato: gli ultimi due avvii con il WiFi sono finiti in un crash (si riprova dopo un riavvio normale)", "OFF": "WiFi spento (nome della rete vuoto in wifi_config.h, avvio pulito o WiFi disabilitato nello sketch)" };
+    el.textContent = "WiFi: " + (words[st] || st); el.className = "mut";
+  }
+}
+async function flashMode() {
+  if (!output) return;
+  if (!confirm("La scheda smettera' di suonare e andra' in modalita' programmazione. Continuare?")) return;
+  for (const v of [0x37, 0x6A, 0x15]) { output.send([0xB0, 118, v]); await new Promise(r => setTimeout(r, 120)); }   // sequenza segreta di tre CC 118
+  $("flashMsg").textContent = "Comando inviato";
+  log("Comando di modalita' programmazione inviato. Se la scheda lo supporta, tra qualche secondo il suo schermo mostra FLASH MODE e la porta MIDI scompare: ora puoi caricare lo sketch dall'IDE.");
+}
+$("btnFlash").onclick = flashMode;
+$("btnNet").onclick = askNet;
+$("btnWifi").onclick = sendWifi;
+$("btnWifiReset").onclick = resetWifi;
+$("btnConnect").onclick = connect; $("btnAsk").onclick = ask; $("btnCopy").onclick = copyText; $("btnSave").onclick = saveText;
+$("selIn").onchange = $("selOut").onchange = () => access && bindPorts();
+</script>
+</body>
+</html>
