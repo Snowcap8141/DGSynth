@@ -1,3 +1,4 @@
+<img width="2339" height="1654" alt="dgsynth_schema_completo" src="https://github.com/user-attachments/assets/0b2c3aed-f2a1-43cb-880c-e4f88b4d66ed" />
 # DG-SYNTH
 
 **Sintetizzatore polifonico su ESP32-P4, con touchscreen da 4,3" e case stampato in 3D**
@@ -128,7 +129,7 @@ Il case, i fianchi e le manopole sono stampati in **PLA**. I fianchi sono in PLA
 
 ## Schema elettrico
 
-![Schema completo](images/dgsynth_schema_completo.png)
+<img width="2339" height="1654" alt="dgsynth_schema_completo" src="https://github.com/user-attachments/assets/1361fcaa-f98f-4463-8663-a519e6eca886" />
 
 Lo schema è disponibile anche in PDF: **Schema.pdf**.
 
@@ -140,7 +141,7 @@ Lo schema è disponibile anche in PDF: **Schema.pdf**.
 
 Prima di tutto vanno **dissaldate le resistenze SMD R70 e R75** sul retro del modulo, vicino al connettore JST a 4 poli (riquadro rosso nell'immagine).
 
-![Modulo JC4880P443 e collegamenti all'header](images/dgsynth_schema_modulo_jc4880p443.png)
+<img width="1430" height="870" alt="dgsynth_schema_modulo_jc4880p443" src="https://github.com/user-attachments/assets/1c2966a3-f8a3-4b52-9d71-4e864cf9ad25" />
 
 Nella stessa immagine si vedono:
 - il **connettore JST a 2 poli** per l'altoparlante, in alto;
@@ -151,7 +152,7 @@ Nella stessa immagine si vedono:
 
 Il PCM5102A si collega all'header a 26 poli. Sul **retro** della schedina vanno impostati i **4 jumper H1L–H4L** come mostrato in figura.
 
-![PCM5102A e jumper](images/dgsynth_schema_dac_pcm5102a.png)
+<img width="1040" height="310" alt="dgsynth_schema_dac_pcm5102a" src="https://github.com/user-attachments/assets/aed4cd8b-70fb-4649-a474-5f65654ae32b" />
 
 | PCM5102A | Funzione |
 |---|---|
@@ -168,9 +169,9 @@ All'accensione il DAC emette un breve **"bip" a 440 Hz**: se lo senti dall'uscit
 
 Sono cinque encoder EC11: il **MASTER DIAL** (con pulsante) e i controller **CTR1–CTR4**. Il comune di ogni encoder va a **massa** e non servono resistenze, perché il firmware usa i pull-up interni.
 
-![Encoder CTR1-CTR4](images/dgsynth_schema_encoder.png)
+<img width="1110" height="280" alt="dgsynth_schema_encoder" src="https://github.com/user-attachments/assets/5050eb28-0a27-40ac-bae3-5e9aa38a45ab" />
 
-![Master dial](images/dgsynth_schema_master_dial.png)
+<img width="500" height="420" alt="dgsynth_schema_master_dial" src="https://github.com/user-attachments/assets/90969264-0869-4809-8672-4fb425458b29" />
 
 Pin predefiniti dei controller:
 
