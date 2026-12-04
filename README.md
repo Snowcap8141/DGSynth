@@ -192,7 +192,8 @@ Pin predefiniti dei controller:
 
 L'**altoparlante 3070** va sul connettore JST a 2 poli. Le **due prese USB-C da pannello** si collegano ai connettori maschi volanti, che si innestano nelle porte USB-C del modulo: così le prese sono accessibili dall'esterno del case.
 
-![Altoparlante e prese USB-C](images/dgsynth_schema_usbc_altoparlante.png)
+<img width="1090" height="700" alt="dgsynth_schema_usbc_altoparlante" src="https://github.com/user-attachments/assets/5dee9d53-699a-48fa-bd2e-3159385a2c44" />
+
 
 ### 5. microSD
 
