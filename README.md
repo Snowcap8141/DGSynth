@@ -89,7 +89,6 @@ Si suona dalla **tastiera sullo schermo**, da una **tastiera MIDI** collegata vi
 
 ### Connettività
 - **USB-MIDI nativo**: il computer vede la scheda come periferica MIDI, senza driver
-- **Presa MIDI DIN**
 - **WiFi** con **pannello web** per controllare il synth dal browser e **file manager** per la microSD
 - Più DG-SYNTH sullo stesso computer o in rete, ciascuno con il proprio nome
 
@@ -108,8 +107,9 @@ Si suona dalla **tastiera sullo schermo**, da una **tastiera MIDI** collegata vi
 | Cavetto JST 1,25 mm, 10 cm, 2 poli | 1 | [AliExpress](https://s.click.aliexpress.com/e/_DBzkKsz) |
 | Cavetto JST 1,25 mm, 10 cm, 4 poli | 1 | [AliExpress](https://s.click.aliexpress.com/e/_DF72N8Z) |
 | Connettore femmina 26 poli (header) | 1 | [AliExpress](https://s.click.aliexpress.com/e/_c34HB69z) |
-| Scheda **microSD** (FAT32) | 1 | — |
-| Filamento **PLA** per il case | — | — |
+| Filamento **PLA** per il case | — | [Filamentor]([https://s.click.aliexpress.com/e/_c34HB69z](https://filamentor.io/?ref=survivalhacking)) |
+| Stampante Anycubic Kobra S1 MAX | — | [Anycubic](https://tinyurl.com/DGS1MAXC) |
+
 
 Opzionale: per la presa MIDI DIN serve un circuito di ingresso con optoisolatore.
 
