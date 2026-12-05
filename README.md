@@ -2,10 +2,8 @@
 
 **Sintetizzatore polifonico su ESP32-P4, con touchscreen da 4,3" e case stampato in 3D**
 
-Progetto di **Davide Gatti (Survival Hacking)** e **Marco Prunca**
+Progetto di **Davide Gatti ([www.survivalhacking.it](https://www.survivalhacking.it))** e **Marco Prunca**
 Firmware versione **1.0** — 17 novembre 2026
-
-[www.survivalhacking.it](https://www.survivalhacking.it)
 
 🎬 **Video del progetto:** [DG029 - Ho costruito un sintetizzatore con un ESP32 e la stampa 3D!](https://youtu.be/GCtIBCy4dyo)
 
