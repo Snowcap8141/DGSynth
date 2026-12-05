@@ -179,11 +179,7 @@ Pin predefiniti dei controller:
 | CTR3 | GPIO 52 | GPIO 35 |
 | CTR4 | GPIO 26 | GPIO 27 |
 
-> ⚠️ **GPIO 52 è anche l'ingresso MIDI DIN.** Con il controller 3 attivo il MIDI DIN è spento (il MIDI USB funziona comunque).
->
 > ⚠️ **GPIO 34 e 35 sono pin di strapping** (il 35 è anche il tasto BOOT). Se un encoder si trova con il contatto chiuso proprio all'accensione, la scheda può partire in modalità programmazione. Basta girare un po' l'encoder e riavviare.
->
-> ⚠️ **GPIO 7 e 8** sono il bus I2C del codec e del touch: il firmware rifiuta un encoder su quei pin.
 
 ### 4. Altoparlante e prese USB-C
 
@@ -196,7 +192,8 @@ L'**altoparlante 3070** va sul connettore JST a 2 poli. Le **due prese USB-C da 
 
 Inserisci la microSD (formattata **FAT32**) nello slot del modulo.
 
-<!-- ![Montaggio](images/dgsynth_montaggio.jpg) -->
+<img width="729" height="552" alt="Screenshot 2026-12-05 alle 23 45 46" src="https://github.com/user-attachments/assets/10595f66-8128-4891-a566-9da7a4c64031" />
+<img width="700" height="444" alt="Screenshot 2026-12-05 alle 23 45 59" src="https://github.com/user-attachments/assets/a71a9629-ae70-4273-8282-854512e33059" />
 
 ---
 
