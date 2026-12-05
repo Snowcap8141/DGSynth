@@ -444,3 +444,14 @@ All'inizio di `dg_synth.ino`:
 
 - **Davide Gatti** — [Survival Hacking](https://www.survivalhacking.it): progetto, hardware e firmware
 - **Marco Prunca**: co-autore e design
+
+## Licenza
+
+Questo progetto è distribuito con licenza
+**Creative Commons – Attribuzione – Non Commerciale 4.0 Internazionale (CC BY-NC 4.0)**.
+
+Puoi condividerlo e modificarlo liberamente, **citando l’autore**
+(Davide Gatti / [survivalhacking](https://github.com/survivalhacking)) e **senza scopi commerciali**.
+
+🔗 [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)
+
