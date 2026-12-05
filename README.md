@@ -231,7 +231,8 @@ Inserisci la microSD (formattata **FAT32**) nello slot del modulo.
 
 Il firmware si può caricare anche senza Arduino IDE, dalla pagina **WEB Programming** indicata nella descrizione del video.
 
-<!-- Inserisci qui il link completo alla pagina di programmazione web -->
+https://davidegatti.altervista.org/installaEsp32.php?progetto=DGSynth 
+
 
 ### Ricaricare il firmware senza premere BOOT
 
