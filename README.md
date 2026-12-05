@@ -1,4 +1,3 @@
-<img width="2339" height="1654" alt="dgsynth_schema_completo" src="https://github.com/user-attachments/assets/0b2c3aed-f2a1-43cb-880c-e4f88b4d66ed" />
 # DG-SYNTH
 
 **Sintetizzatore polifonico su ESP32-P4, con touchscreen da 4,3" e case stampato in 3D**
