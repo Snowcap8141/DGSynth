@@ -1,4 +1,20 @@
+<div align="center">
+
 # DG-SYNTH
+
+### 🌍 Scegli la lingua / Choose your language
+
+🇮🇹 **[Italiano](#italiano)** &nbsp;&nbsp;|&nbsp;&nbsp; 🇬🇧 **[English](#english)**
+
+</div>
+
+---
+
+<a name="italiano"></a>
+
+# 🇮🇹 DG-SYNTH — Italiano
+
+🇬🇧 *[Go to the English version](#english)*
 
 **Sintetizzatore polifonico su ESP32-P4, con touchscreen da 4,3" e case stampato in 3D**
 
@@ -449,10 +465,18 @@ Puoi condividerlo e modificarlo liberamente, **citando l’autore**
 
 🔗 [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)
 
+<br>
 
+<p align="center">⬆️ <a href="#italiano">Torna all'inizio</a> · 🇬🇧 <a href="#english">English version</a></p>
 
+---
+---
 
-# DG-SYNTH
+<a name="english"></a>
+
+# 🇬🇧 DG-SYNTH — English
+
+🇮🇹 *[Vai alla versione italiana](#italiano)*
 
 **Polyphonic synthesizer based on ESP32-P4, with a 4.3" touchscreen and a 3D-printed case**
 
@@ -477,8 +501,8 @@ Firmware version **1.0** — November 17, 2026
 - [First boot](#first-boot)
 - [Usage](#usage)
 - [WiFi and browser control](#wifi-and-browser-control)
-- [MIDI](#midi)
-- [microSD](#microsd)
+- [MIDI](#midi-1)
+- [microSD](#microsd-1)
 - [Multiple DG-SYNTHs together](#multiple-dg-synths-together)
 - [Diagnostics and troubleshooting](#diagnostics-and-troubleshooting)
 - [Advanced firmware options](#advanced-firmware-options)
@@ -903,4 +927,6 @@ You are free to share and adapt it, as long as you **credit the author**
 
 🔗 [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)
 
+<br>
 
+<p align="center">⬆️ <a href="#english">Back to top</a> · 🇮🇹 <a href="#italiano">Versione italiana</a></p>
