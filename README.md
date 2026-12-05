@@ -323,7 +323,6 @@ Sulla rete la scheda si chiama **dgsynth-XX**, dove XX è il Device ID.
 | Ingresso | Note |
 |---|---|
 | **USB-MIDI** | Porta USB-C ad alta velocità. Il computer vede la periferica **DG-SYNTH.XX** |
-| **MIDI DIN** | 31250 baud su GPIO 52 (non disponibile se il controller 3 è attivo) |
 
 Messaggi riconosciuti:
 - **Note On / Note Off**, anche dalla tastiera a schermo;
