@@ -5,10 +5,10 @@
 Progetto di **Davide Gatti (Survival Hacking)** e **Marco Prunca**
 Firmware versione **1.0** — 17 novembre 2026
 
-[www.survivalhacking.it](https://www.survivalhacking.it) · 🎬 **Video del progetto:** [DG029 - Ho costruito un sintetizzatore con un ESP32 e la stampa 3D!](https://youtu.be/GCtIBCy4dyo)
+[www.survivalhacking.it](https://www.survivalhacking.it) · 
+🎬 **Video del progetto:** [DG029 - Ho costruito un sintetizzatore con un ESP32 e la stampa 3D!](https://youtu.be/GCtIBCy4dyo)
 
-<!-- FOTO PRINCIPALE: sostituisci il nome del file con quello della tua foto -->
-<!-- ![DG-SYNTH](images/dgsynth_foto.jpg) -->
+<img width="702" height="508" alt="Screenshot 2026-12-05 alle 23 29 59" src="https://github.com/user-attachments/assets/96d5b2ec-9f70-4732-9ad3-d7cd8a48d8f8" />
 
 ---
 
