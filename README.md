@@ -107,7 +107,7 @@ Si suona dalla **tastiera sullo schermo**, da una **tastiera MIDI** collegata vi
 | Cavetto JST 1,25 mm, 10 cm, 2 poli | 1 | [AliExpress](https://s.click.aliexpress.com/e/_DBzkKsz) |
 | Cavetto JST 1,25 mm, 10 cm, 4 poli | 1 | [AliExpress](https://s.click.aliexpress.com/e/_DF72N8Z) |
 | Connettore femmina 26 poli (header) | 1 | [AliExpress](https://s.click.aliexpress.com/e/_c34HB69z) |
-| Filamento **PLA** per il case | — | [Filamentor]([https://s.click.aliexpress.com/e/_c34HB69z](https://filamentor.io/?ref=survivalhacking) |
+| Filamento **PLA** per il case | — | [Filamentor](https://s.click.aliexpress.com/e/_c34HB69z](https://filamentor.io/?ref=survivalhacking) |
 | Stampante Anycubic Kobra S1 MAX | — | [Anycubic](https://tinyurl.com/DGS1MAXC) |
 
 
