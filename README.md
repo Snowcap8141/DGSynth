@@ -119,9 +119,8 @@ Opzionale: per la presa MIDI DIN serve un circuito di ingresso con optoisolatore
 
 Il case, i fianchi e le manopole sono stampati in **PLA**. I fianchi sono in PLA effetto legno, rifiniti con **impregnante per legno**. Nel video la stampa è fatta con una **Anycubic Kobra S1 Max**.
 
-<!-- I file STL sono nella cartella: (indica qui la cartella, es. 3D/) -->
-
-<!-- ![Case](images/dgsynth_case.jpg) -->
+<img width="914" height="646" alt="Screenshot 2026-12-05 alle 23 42 09" src="https://github.com/user-attachments/assets/610534ad-02a7-425f-bbf8-e710c25d5ca1" />
+<img width="1255" height="853" alt="Screenshot 2026-12-05 alle 23 39 41" src="https://github.com/user-attachments/assets/8d7cbb63-73f0-4200-b6ba-4f9017aa1134" />
 
 ---
 
