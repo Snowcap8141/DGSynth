@@ -114,7 +114,7 @@ Si suona dalla **tastiera sullo schermo**, da una **tastiera MIDI** collegata vi
 
 | Componente | Q.tà | Link |
 |---|---|---|
-| Modulo Guition **JC4880P443** (ESP32-P4, display 4,3" touch, ESP32-C6) | 1 | [AliExpress](https://s.click.aliexpress.com/e/_c4MVkpBl) |
+| Modulo Guition **JC4880P443** (ESP32-P4, display 4,3" touch, ESP32-C6) | 1 | [AliExpress](https://s.click.aliexpress.com/e/_c4UY8F81) |
 | DAC audio **PCM5102A** | 1 | [AliExpress](https://s.click.aliexpress.com/e/_c4nlW14J) |
 | Encoder **EC11** con albero da 15 mm | 5 | [AliExpress](https://s.click.aliexpress.com/e/_c3yYvOKJ) |
 | Altoparlante **3070** | 1 | [AliExpress](https://s.click.aliexpress.com/e/_c4NQslWX) · [Amazon](https://amzn.to/48bumpJ) |
@@ -576,7 +576,7 @@ You can play it from the **on-screen keyboard**, from a **MIDI keyboard** connec
 
 | Component | Qty | Link |
 |---|---|---|
-| Guition **JC4880P443** module (ESP32-P4, 4.3" touch display, ESP32-C6) | 1 | [AliExpress](https://s.click.aliexpress.com/e/_c4MVkpBl) |
+| Guition **JC4880P443** module (ESP32-P4, 4.3" touch display, ESP32-C6) | 1 | [AliExpress](https://s.click.aliexpress.com/e/_c4UY8F81) |
 | **PCM5102A** audio DAC | 1 | [AliExpress](https://s.click.aliexpress.com/e/_c4nlW14J) |
 | **EC11** encoder with 15 mm shaft | 5 | [AliExpress](https://s.click.aliexpress.com/e/_c3yYvOKJ) |
 | **3070** speaker | 1 | [AliExpress](https://s.click.aliexpress.com/e/_c4NQslWX) · [Amazon](https://amzn.to/48bumpJ) |
